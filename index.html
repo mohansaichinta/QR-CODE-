@@ -1,36 +1,399 @@
-<section class="videos">
 
-  <article class="card">
-    <img src="https://img.youtube.com/vi/9EtF9SrMZX4/hqdefault.jpg">
-    <h3>Video 1</h3>
-    <a href="https://youtu.be/9EtF9SrMZX4">
-      Watch Video
-    </a>
-  </article>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <article class="card">
-    <img src="https://img.youtube.com/vi/Cad4KYK8QiY/hqdefault.jpg">
-    <h3>Video 2</h3>
-    <a href="https://youtu.be/Cad4KYK8QiY">
-      Watch Video
-    </a>
-  </article>
+<title>TEAM CHARAN TEJA | Keep Adivi Talli Bata</title>
 
-  <article class="card">
-    <img src="https://img.youtube.com/vi/JOprawctw5g/hqdefault.jpg">
-    <h3>Video 3</h3>
-    <a href="https://youtu.be/JOprawctw5g">
-      Watch Video
-    </a>
-  </article>
+<style>
 
-  <article class="card">
-    <img src="https://img.youtube.com/vi/zMu1WRQvE9A/hqdefault.jpg">
-    <h3>Video 4</h3>
-    <a href="https://youtu.be/zMu1WRQvE9A">
-      Watch Video
-    </a>
-  </article>
+/* GLOBAL DESIGN */
 
-</section>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
+body {
+    background: #101010;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 45px 15px;
+    background: linear-gradient(135deg, #080808, #330000);
+    border-bottom: 3px solid #e50914;
+}
+
+.eyebrow {
+    color: #ff4545;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+header h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    margin: 20px 0;
+    font-weight: 900;
+}
+
+/* CENTRE LOGO */
+
+.logo {
+    display: inline-block;
+    padding: 15px 25px;
+    background: #e50914;
+    border: 2px solid white;
+    border-radius: 8px;
+    font-size: clamp(20px, 4vw, 30px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    box-shadow: 0 0 25px #e5091470;
+}
+
+header p {
+    margin-top: 20px;
+    color: #cccccc;
+    line-height: 1.6;
+}
+
+/* MAIN CONTENT */
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 40px 18px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #aaaaaa;
+}
+
+/* VIDEO GRID */
+
+.video-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+/* VIDEO CARDS */
+
+.video-card {
+    background: #1c1c1c;
+    border: 1px solid #383838;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.video-card:hover {
+    transform: translateY(-6px);
+    border-color: #e50914;
+    box-shadow: 0 10px 25px #e5091430;
+}
+
+/* THUMBNAILS */
+
+.thumbnail {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #252525;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.number {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #e50914;
+    color: white;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* VIDEO DETAILS */
+
+.video-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.video-info h3 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+/* WATCH BUTTON */
+
+.watch-button {
+    display: block;
+    padding: 14px;
+    background: #e50914;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.watch-button:hover {
+    background: #ff303b;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 40px;
+    border-top: 1px solid #444;
+    background: #080808;
+}
+
+footer h2 {
+    color: #ff303b;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #aaaaaa;
+    line-height: 1.8;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 35px 12px;
+    }
+
+    .container {
+        padding: 30px 14px;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="eyebrow">
+        OFFICIAL VIDEO COLLECTION
+    </div>
+
+    <h1>KEEP ADIVI TALLI BATA</h1>
+
+    <div class="logo">
+        TEAM CHARAN TEJA
+    </div>
+
+    <p>
+        Watch, Explore and Share All Our Videos
+        in One Place.
+    </p>
+
+</header>
+
+
+<!-- VIDEO SECTION -->
+
+<main class="container">
+
+    <div class="section-title">
+        <h2>Our Videos</h2>
+        <p>Choose your favourite video and watch on YouTube.</p>
+    </div>
+
+    <div class="video-grid">
+
+        <!-- VIDEO 1 -->
+
+        <article class="video-card">
+
+            <div class="thumbnail">
+
+                <img
+                src="https://img.youtube.com/vi/9EtF9SrMZX4/hqdefault.jpg"
+                alt="Video 1">
+
+                <span class="number">01</span>
+
+            </div>
+
+            <div class="video-info">
+
+                <h3>Keep Adivi Talli Bata</h3>
+
+                <a
+                href="https://youtu.be/9EtF9SrMZX4"
+                target="_blank"
+                rel="noopener"
+                class="watch-button">
+
+                    ▶ Watch Video
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- VIDEO 2 -->
+
+        <article class="video-card">
+
+            <div class="thumbnail">
+
+                <img
+                src="https://img.youtube.com/vi/Cad4KYK8QiY/hqdefault.jpg"
+                alt="Video 2">
+
+                <span class="number">02</span>
+
+            </div>
+
+            <div class="video-info">
+
+                <h3>Keep Adivi Talli Bata</h3>
+
+                <a
+                href="https://youtu.be/Cad4KYK8QiY"
+                target="_blank"
+                rel="noopener"
+                class="watch-button">
+
+                    ▶ Watch Video
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- VIDEO 3 -->
+
+        <article class="video-card">
+
+            <div class="thumbnail">
+
+                <img
+                src="https://img.youtube.com/vi/JOprawctw5g/hqdefault.jpg"
+                alt="Video 3">
+
+                <span class="number">03</span>
+
+            </div>
+
+            <div class="video-info">
+
+                <h3>Keep Adivi Talli Bata</h3>
+
+                <a
+                href="https://youtu.be/JOprawctw5g"
+                target="_blank"
+                rel="noopener"
+                class="watch-button">
+
+                    ▶ Watch Video
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- VIDEO 4 -->
+
+        <article class="video-card">
+
+            <div class="thumbnail">
+
+                <img
+                src="https://img.youtube.com/vi/zMu1WRQvE9A/hqdefault.jpg"
+                alt="Video 4">
+
+                <span class="number">04</span>
+
+            </div>
+
+            <div class="video-info">
+
+                <h3>Keep Adivi Talli Bata</h3>
+
+                <a
+                href="https://youtu.be/zMu1WRQvE9A"
+                target="_blank"
+                rel="noopener"
+                class="watch-button">
+
+                    ▶ Watch Video
+
+                </a>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>TEAM CHARAN TEJA</h2>
+
+    <p>One Destination • Four Videos</p>
+
+    <p>Thank You For Visiting Our Video Hub.</p>
+
+</footer>
+
+</body>
+</html>
