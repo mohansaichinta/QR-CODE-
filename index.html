@@ -5,227 +5,387 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>TEAM CHARAN TEJA | Daily Activities</title>
+<title>TEAM CHARAN TEJA | Official Website</title>
+
+<meta name="description" content="Official public activities and updates of Team Charan Teja.">
 
 <style>
+:root {
+    --red: #e50914;
+    --dark-red: #a90009;
+    --black: #080808;
+    --card: #151515;
+    --white: #ffffff;
+    --gray: #aaaaaa;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
-    color: #111;
+    background: var(--black);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
 }
 
 /* HEADER */
 
 header {
-    background: #000;
-    color: #fff;
-    text-align: center;
-    padding: 30px 15px;
+    width: 100%;
+    background: rgba(0,0,0,0.96);
+    border-bottom: 2px solid var(--red);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-header h1 {
-    font-size: 32px;
+.logo {
+    font-size: 23px;
     font-weight: 900;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
 }
 
-header h1 span {
-    color: #aaa;
+.logo span {
+    color: var(--red);
 }
-
-header p {
-    margin-top: 10px;
-    font-size: 14px;
-    color: #ddd;
-}
-
-/* NAVIGATION */
 
 nav {
-    background: #222;
-    padding: 14px;
-    text-align: center;
+    display: flex;
+    gap: 28px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin: 0 15px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
+    transition: 0.3s;
 }
 
 nav a:hover {
-    color: #aaa;
+    color: var(--red);
 }
 
 /* HERO */
 
 .hero {
-    background: white;
-    text-align: center;
-    padding: 35px 15px;
-    border-bottom: 1px solid #ddd;
+    min-height: 570px;
+    padding: 75px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 65px;
+    background:
+        radial-gradient(circle at 85% 50%, #380000 0%, transparent 35%),
+        linear-gradient(120deg, #050505, #160000);
+    position: relative;
+    overflow: hidden;
 }
 
-.hero img {
-    width: 120px;
-    height: 120px;
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 50px solid rgba(229,9,20,0.08);
     border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #000;
+    right: -130px;
+    top: -120px;
 }
 
-.hero h2 {
-    font-size: 26px;
-    margin-top: 15px;
+.profile-frame {
+    position: relative;
+    z-index: 1;
+    padding: 9px;
+    border: 2px solid var(--red);
+    border-radius: 12px;
+    box-shadow: 0 0 35px rgba(229,9,20,0.25);
+}
+
+.profile-image {
+    width: 280px;
+    height: 350px;
+    display: block;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #222;
+}
+
+.hero-content {
+    max-width: 600px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-tag {
+    color: var(--red);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    font-weight: 900;
+    line-height: 1.08;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: var(--red);
 }
 
 .hero p {
-    color: #555;
+    color: #ccc;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.main-button {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background: white;
+    color: black;
+    transform: translateY(-3px);
+}
+
+/* SECTION HEADINGS */
+
+section {
+    padding: 80px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading .subtitle {
+    color: var(--red);
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    font-weight: 900;
     margin-top: 8px;
 }
 
-/* MAIN CONTAINER */
-
-.container {
-    max-width: 1050px;
-    margin: auto;
-    padding: 25px 15px;
+.section-heading p {
+    color: var(--gray);
+    margin-top: 8px;
 }
 
-.section-title {
-    font-size: 25px;
-    border-left: 5px solid #000;
-    padding-left: 12px;
-    margin-bottom: 25px;
+.heading-line {
+    width: 65px;
+    height: 4px;
+    background: var(--red);
+    margin: 15px auto 0;
 }
 
-/* ACTIVITY CARDS */
+/* ACTIVITIES */
 
-.activity-list {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
+.activities {
+    background: #0d0d0d;
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
 }
 
 .activity-card {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 10px;
+    background: var(--card);
+    border: 1px solid #292929;
+    border-radius: 9px;
     overflow: hidden;
+    transition: 0.3s;
+}
+
+.activity-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--red);
+    box-shadow: 0 12px 30px rgba(229,9,20,0.15);
 }
 
 .activity-card img {
     width: 100%;
-    height: 210px;
+    height: 245px;
     object-fit: cover;
-    background: #eee;
+    display: block;
+    background: #252525;
 }
 
-.activity-details {
-    padding: 22px;
+.activity-content {
+    padding: 24px;
 }
 
 .activity-date {
     display: inline-block;
-    background: #000;
     color: white;
-    padding: 8px 13px;
-    font-size: 13px;
-    border-radius: 4px;
+    background: var(--red);
+    padding: 5px 11px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 14px;
 }
 
-.activity-details h3 {
+.activity-content h3 {
     font-size: 21px;
-    margin: 14px 0 10px;
+    margin-bottom: 10px;
 }
 
-.activity-details p {
-    color: #555;
-    line-height: 1.7;
-    font-size: 15px;
+.activity-content p {
+    color: #aaa;
+    font-size: 14px;
+    margin-bottom: 17px;
 }
 
 .location {
-    margin-top: 12px;
-    color: #111 !important;
+    border-top: 1px solid #333;
+    padding-top: 13px;
+    font-size: 13px;
+    color: #ddd;
+}
+
+.location span {
+    color: var(--red);
     font-weight: bold;
 }
 
 /* ABOUT */
 
 .about {
-    background: white;
-    padding: 25px;
-    margin-top: 35px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
+    background:
+        linear-gradient(rgba(0,0,0,0.92), rgba(0,0,0,0.96)),
+        linear-gradient(120deg, #4a0000, #050505);
+    text-align: center;
 }
 
-.about h2 {
-    margin-bottom: 12px;
+.about-content {
+    max-width: 800px;
+    margin: auto;
+    color: #ccc;
+    font-size: 16px;
+    line-height: 1.9;
 }
 
-.about p {
-    color: #555;
-    line-height: 1.8;
+.about-highlight {
+    color: var(--red);
+    font-weight: bold;
 }
 
 /* FOOTER */
 
 footer {
-    background: #000;
-    color: white;
+    background: #030303;
+    border-top: 2px solid var(--red);
     text-align: center;
-    padding: 25px 15px;
-    margin-top: 35px;
-}
-
-footer p {
+    padding: 30px 7%;
+    color: #999;
     font-size: 13px;
-    color: #ccc;
-    margin-top: 8px;
 }
 
-/* MOBILE RESPONSIVE */
+footer strong {
+    color: white;
+}
 
-@media(max-width:650px) {
+footer .footer-name {
+    color: var(--red);
+    font-weight: bold;
+    margin-bottom: 8px;
+}
 
-    header h1 {
-        font-size: 25px;
+/* MOBILE */
+
+@media(max-width: 850px) {
+    .activity-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        gap: 35px;
+    }
+
+    .profile-image {
+        width: 230px;
+        height: 290px;
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 13px;
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    nav {
+        gap: 22px;
     }
 
     nav a {
-        margin: 5px 8px;
-        display: inline-block;
+        font-size: 12px;
     }
 
-    .activity-card {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 6%;
+        gap: 35px;
+    }
+
+    .profile-image {
+        width: 220px;
+        height: 270px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .activity-grid {
         grid-template-columns: 1fr;
     }
 
     .activity-card img {
-        height: 220px;
-    }
-
-    .activity-details {
-        padding: 18px;
-    }
-
-    .section-title {
-        font-size: 21px;
+        height: 230px;
     }
 }
-
 </style>
 </head>
 
@@ -235,172 +395,185 @@ footer p {
 
 <header>
 
-    <h1>TEAM <span>CHARAN TEJA</span></h1>
+    <div class="logo">
+        TEAM <span>CHARAN TEJA</span>
+    </div>
 
-    <p>OFFICIAL DAILY POLITICAL ACTIVITIES</p>
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#activities">ACTIVITIES</a>
+        <a href="#about">ABOUT</a>
+    </nav>
 
 </header>
 
-<!-- NAVIGATION -->
+<!-- HERO -->
 
-<nav>
+<div class="hero" id="home">
 
-    <a href="#home">HOME</a>
+    <div class="profile-frame">
+        <img
+            src="images/profile.jpg"
+            alt="Team Charan Teja"
+            class="profile-image"
+        >
+    </div>
 
-    <a href="#activities">ACTIVITIES</a>
+    <div class="hero-content">
 
-    <a href="#about">ABOUT</a>
+        <div class="hero-tag">OFFICIAL ACTIVITY WEBSITE</div>
 
-</nav>
+        <h1>
+            TEAM<br>
+            <span>CHARAN TEJA</span>
+        </h1>
 
-<!-- PROFILE -->
+        <p>
+            Welcome to the official website of Team Charan Teja.
+            Explore our public activities, events, programmes and
+            community initiatives through photographs and updates.
+        </p>
 
-<section class="hero" id="home">
+        <a href="#activities" class="main-button">
+            EXPLORE ACTIVITIES →
+        </a>
 
-    <img src="images/profile.jpg"
-         alt="Team Charan Teja"
-         onerror="this.style.display='none'">
+    </div>
 
-    <h2>TEAM CHARAN TEJA</h2>
-
-    <p>Public Activities | People's Service | Development</p>
-
-</section>
+</div>
 
 <!-- ACTIVITIES -->
 
-<main class="container" id="activities">
+<section class="activities" id="activities">
 
-    <h2 class="section-title">
-        DAILY ACTIVITIES
-    </h2>
+    <div class="section-heading">
+        <div class="subtitle">OUR PUBLIC WORK</div>
+        <h2>Recent Activities</h2>
+        <p>Our activities, events and public programmes.</p>
+        <div class="heading-line"></div>
+    </div>
 
-    <div class="activity-list">
+    <div class="activity-grid">
 
         <!-- ACTIVITY 1 -->
 
-        <article class="activity-card">
+        <div class="activity-card">
 
             <img src="images/activity1.jpg"
-                 alt="Public Meeting">
+                 alt="Public activity 1"
+                 loading="lazy">
 
-            <div class="activity-details">
+            <div class="activity-content">
 
-                <span class="activity-date">
-                    25 DECEMBER 2026
-                </span>
+                <div class="activity-date">25 DECEMBER 2026</div>
+
+                <h3>Public Activity</h3>
+
+                <p>
+                    Add the complete description of your activity
+                    and explain the programme details here.
+                </p>
+
+                <div class="location">
+                    <span>LOCATION:</span> Add your location
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ACTIVITY 2 -->
+
+        <div class="activity-card">
+
+            <img src="images/activity2.jpg"
+                 alt="Community programme"
+                 loading="lazy">
+
+            <div class="activity-content">
+
+                <div class="activity-date">24 DECEMBER 2026</div>
+
+                <h3>Community Programme</h3>
+
+                <p>
+                    Add information about the community programme
+                    and activities conducted by the team.
+                </p>
+
+                <div class="location">
+                    <span>LOCATION:</span> Add your location
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ACTIVITY 3 -->
+
+        <div class="activity-card">
+
+            <img src="images/activity3.jpg"
+                 alt="Public meeting"
+                 loading="lazy">
+
+            <div class="activity-content">
+
+                <div class="activity-date">23 DECEMBER 2026</div>
 
                 <h3>Public Meeting</h3>
 
                 <p>
-                    Participated in a public meeting
-                    and discussed local issues and
-                    development activities.
+                    Add details about the public meeting or event
+                    conducted by Team Charan Teja.
                 </p>
 
-                <p class="location">
-                    Location: Andhra Pradesh
-                </p>
+                <div class="location">
+                    <span>LOCATION:</span> Add your location
+                </div>
 
             </div>
-
-        </article>
-
-        <!-- ACTIVITY 2 -->
-
-        <article class="activity-card">
-
-            <img src="images/activity2.jpg"
-                 alt="Public Service">
-
-            <div class="activity-details">
-
-                <span class="activity-date">
-                    24 DECEMBER 2026
-                </span>
-
-                <h3>Public Service Activity</h3>
-
-                <p>
-                    Participated in a public service
-                    programme and interacted with
-                    local people.
-                </p>
-
-                <p class="location">
-                    Location: Andhra Pradesh
-                </p>
-
-            </div>
-
-        </article>
-
-        <!-- ACTIVITY 3 -->
-
-        <article class="activity-card">
-
-            <img src="images/activity3.jpg"
-                 alt="Development Inspection">
-
-            <div class="activity-details">
-
-                <span class="activity-date">
-                    23 DECEMBER 2026
-                </span>
-
-                <h3>Development Inspection</h3>
-
-                <p>
-                    Visited the local area and
-                    reviewed ongoing development
-                    activities.
-                </p>
-
-                <p class="location">
-                    Location: Andhra Pradesh
-                </p>
-
-            </div>
-
-        </article>
-
-        <!-- ADD NEW ACTIVITIES BELOW -->
+        </div>
 
     </div>
 
-    <!-- ABOUT -->
+</section>
 
-    <section class="about" id="about">
+<!-- ABOUT -->
 
-        <h2>ABOUT TEAM CHARAN TEJA</h2>
+<section class="about" id="about">
 
-        <p>
-            Welcome to the official TEAM CHARAN TEJA
-            public activity website.
+    <div class="section-heading">
+        <div class="subtitle">GET TO KNOW US</div>
+        <h2>About Our Team</h2>
+        <p>TEAM CHARAN TEJA</p>
+        <div class="heading-line"></div>
+    </div>
 
-            This website provides information about
-            daily political activities, public meetings,
-            community programmes and development
-            activities.
+    <div class="about-content">
 
-            Visitors can view our activities and
-            photographs according to their dates.
-        </p>
+        Welcome to <span class="about-highlight">TEAM CHARAN TEJA</span>.
 
-    </section>
+        This website is a public record of our activities, events,
+        programmes and community initiatives.
 
-</main>
+        <br><br>
+
+        Visitors can explore activity photographs, dates,
+        descriptions and locations in one place.
+
+    </div>
+
+</section>
 
 <!-- FOOTER -->
 
 <footer>
 
-    <h3>TEAM CHARAN TEJA</h3>
+    <div class="footer-name">TEAM CHARAN TEJA</div>
 
-    <p>Official Daily Political Activities Portal</p>
+    <p>Official Public Activities Website</p>
 
     <p>
-        © 2026 TEAM CHARAN TEJA.
+        © 2026 <strong>TEAM CHARAN TEJA</strong>.
         All Rights Reserved.
     </p>
 
